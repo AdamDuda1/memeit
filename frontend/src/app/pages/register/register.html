@@ -1,1 +1,7 @@
-<p>register works!</p>
+
+
+<form [formGroup]="form" (ngSubmit)="register()">
+	<input type="email" formControlName="email" placeholder="Email">
+	<input type="password" formControlName="password" placeholder="Password">
+	<button type="submit" [disabled]="form.invalid">Register</button>
+</form>
