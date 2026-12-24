@@ -1,10 +1,12 @@
 import {Component, inject} from '@angular/core';
-import {FormBuilder, Validators} from '@angular/forms';
+import {FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
 import {Auth} from '../../services/auth';
 import {Router} from '@angular/router';
 
 @Component({
-	imports: [],
+	imports: [
+		ReactiveFormsModule
+	],
 	selector: 'app-login',
 	styleUrl: './login.scss',
 	templateUrl: './login.html',
