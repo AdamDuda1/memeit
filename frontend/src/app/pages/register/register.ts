@@ -19,5 +19,18 @@ export class Register {
 		password: ['', [Validators.required, Validators.minLength(8)]],
 	});
 
+	async register() {
+		if (this.form.invalid) return;
 
+		const {email, password} = this.form.getRawValue();
+
+		const {data, error} = await this.auth.register(email, password);
+
+		if (error) {
+			console.log(error.message);
+			return;
+		}
+
+		console.log('New user: ', data.user?.id);
+	}
 }
