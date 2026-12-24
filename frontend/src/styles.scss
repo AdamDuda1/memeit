@@ -1,1 +1,42 @@
 /* You can add global styles to this file, and also import other style files */
+
+$picnic-primary: #FACC15;
+
+@import 'picnic/src/picnic';
+
+:root {
+	--primary: #{$picnic-primary};
+
+	--space-s: 0.5rem;
+	--space-m: 1rem;
+	--space-l: 2rem;
+}
+
+body {
+	background: #0B0B0D;
+	margin: 0;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+.meme-text {
+	font-family: 'Inter', sans-serif;
+	font-weight: 900;
+	font-size: 28px;
+	line-height: 1.05;
+	letter-spacing: 0;
+
+	color: #fff;
+	-webkit-text-stroke: 4px #000;
+	paint-order: stroke fill;
+	stroke-linejoin: round;
+}
+
+.meme-text span {
+	padding: 0 0.4em 0 0;
+	background: linear-gradient(#FACC15, #FACC15) 0.25em 85% / 100% 40% no-repeat;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}

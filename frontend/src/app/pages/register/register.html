@@ -1,5 +1,9 @@
 <form [formGroup]="form" (ngSubmit)="register()">
+	<h1 class="meme-text"><span>Register</span></h1>
 	<input type="email" formControlName="email" placeholder="Email" />
 	<input type="password" formControlName="password" placeholder="Password" />
-	<button type="submit" [disabled]="form.invalid">Register</button>
+	<div>
+		<a href="/login">Login instead</a>
+		<button type="submit" [disabled]="form.invalid">Register</button>
+	</div>
 </form>
