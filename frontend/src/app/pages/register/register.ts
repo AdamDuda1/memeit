@@ -1,11 +1,9 @@
-import {Component, inject} from '@angular/core';
-import {FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
-import {Auth} from '../../services/auth';
+import { Component, inject } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Auth } from '../../services/auth';
 
 @Component({
-	imports: [
-		ReactiveFormsModule
-	],
+	imports: [ReactiveFormsModule],
 	selector: 'app-register',
 	styleUrl: './register.scss',
 	templateUrl: './register.html',
@@ -22,9 +20,9 @@ export class Register {
 	async register() {
 		if (this.form.invalid) return;
 
-		const {email, password} = this.form.getRawValue();
+		const { email, password } = this.form.getRawValue();
 
-		const {data, error} = await this.auth.register(email, password);
+		const { data, error } = await this.auth.register(email, password);
 
 		if (error) {
 			console.log(error.message);

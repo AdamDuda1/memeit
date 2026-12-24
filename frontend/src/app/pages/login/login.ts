@@ -1,12 +1,10 @@
-import {Component, inject} from '@angular/core';
-import {FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
-import {Auth} from '../../services/auth';
-import {Router} from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Auth } from '../../services/auth';
+import { Router } from '@angular/router';
 
 @Component({
-	imports: [
-		ReactiveFormsModule
-	],
+	imports: [ReactiveFormsModule],
 	selector: 'app-login',
 	styleUrl: './login.scss',
 	templateUrl: './login.html',
@@ -18,15 +16,15 @@ export class Login {
 
 	form = this.fb.nonNullable.group({
 		email: ['', [Validators.required, Validators.email]],
-		password: ['', Validators.required]
+		password: ['', Validators.required],
 	});
 
 	async login() {
 		if (this.form.invalid) return;
 
-		const {email, password} = this.form.getRawValue();
+		const { email, password } = this.form.getRawValue();
 
-		const {error} = await this.auth.login(email, password);
+		const { error } = await this.auth.login(email, password);
 
 		if (error) {
 			console.error(error.message);
