@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
-import { Login } from './pages/login/login';
-import { Register } from './pages/register/register';
+import { Login } from './pages/auth/login/login';
+import { Register } from './pages/auth/register/register';
 import { Feed } from './pages/feed/feed';
 
 export const routes: Routes = [

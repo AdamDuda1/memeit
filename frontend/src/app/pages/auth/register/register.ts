@@ -1,36 +1,37 @@
 import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Auth } from '../../services/auth';
+import { Auth } from '../../../services/auth';
 import { Router } from '@angular/router';
 
 @Component({
 	imports: [ReactiveFormsModule],
-	selector: 'app-login',
-	styleUrl: './login.scss',
-	templateUrl: './login.html',
+	selector: 'app-register',
+	styleUrl: '../auth-page.scss',
+	templateUrl: './register.html',
 })
-export class Login {
+export class Register {
 	private fb = inject(FormBuilder);
 	private auth = inject(Auth);
 	private router = inject(Router);
 
 	form = this.fb.nonNullable.group({
 		email: ['', [Validators.required, Validators.email]],
-		password: ['', Validators.required],
+		password: ['', [Validators.required, Validators.minLength(8)]],
 	});
 
-	async login() {
+	async register() {
 		if (this.form.invalid) return;
 
 		const { email, password } = this.form.getRawValue();
 
-		const { error } = await this.auth.login(email, password);
+		const { data, error } = await this.auth.register(email, password);
 
 		if (error) {
-			console.error(error.message);
+			console.log(error.message);
 			return;
 		}
 
-		await this.router.navigate(['/feed']);
+		console.log('New user: ', data.user?.id);
+		await this.router.navigate(['/onboarding']);
 	}
 }
