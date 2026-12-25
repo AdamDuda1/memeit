@@ -3,9 +3,10 @@
 	<input type="email" formControlName="email" placeholder="Email" />
 	<input type="password" formControlName="password" placeholder="Password" />
 	<label>
-		<input type="checkbox" />
+		<input type="checkbox" formControlName="policy" />
 		<span class="checkable">I agree with the <a href="/policy">privacy policy & ToS</a>.</span>
 	</label>
+	<span class="error">{{ error() }}</span>
 	<div>
 		<a href="/login">Login instead</a>
 		<button type="submit" [disabled]="form.invalid">Register</button>

@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { Auth } from '../../services/auth';
 
 @Component({
 	imports: [],
@@ -6,4 +7,12 @@ import { Component } from '@angular/core';
 	styleUrl: './feed.scss',
 	templateUrl: './feed.html',
 })
-export class Feed {}
+export class Feed implements OnInit {
+	private auth = inject(Auth);
+
+	email = signal<string>("");
+
+	async ngOnInit() {
+		this.email.set((await this.auth.getUser()).data?.user?.email ?? "email undefined!");
+	}
+}

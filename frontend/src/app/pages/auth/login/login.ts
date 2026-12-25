@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal, OnInit } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Auth } from '../../../services/auth';
 import { Router } from '@angular/router';
@@ -9,7 +9,7 @@ import { Router } from '@angular/router';
 	styleUrl: '../auth-page.scss',
 	templateUrl: './login.html',
 })
-export class Login {
+export class Login implements OnInit {
 	private fb = inject(FormBuilder);
 	private auth = inject(Auth);
 	private router = inject(Router);
@@ -18,6 +18,8 @@ export class Login {
 		email: ['', [Validators.required, Validators.email]],
 		password: ['', Validators.required],
 	});
+
+	error = signal<string>('');
 
 	async login() {
 		if (this.form.invalid) return;
@@ -28,9 +30,14 @@ export class Login {
 
 		if (error) {
 			console.error(error.message);
+			this.error.set(error.message);
 			return;
 		}
 
 		await this.router.navigate(['/feed']);
+	}
+
+	async ngOnInit() {
+		if ((await this.auth.getUser()).data?.user) await this.router.navigate(['/feed']);
 	}
 }

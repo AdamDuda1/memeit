@@ -15,6 +15,10 @@ export class Auth {
 		return this.supabase.auth.signInWithPassword({ email, password });
 	}
 
+	async getUser() {
+		return await this.supabase.auth.getUser();
+	}
+
 	logout() {
 		return this.supabase.auth.signOut();
 	}
