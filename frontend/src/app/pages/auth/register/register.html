@@ -2,6 +2,10 @@
 	<h1 class="meme-text"><span>Register</span></h1>
 	<input type="email" formControlName="email" placeholder="Email" />
 	<input type="password" formControlName="password" placeholder="Password" />
+	<label>
+		<input type="checkbox">
+		<span class="checkable">I agree with the <a href="/policy">privacy policy & ToS</a>.</span>
+	</label>
 	<div>
 		<a href="/login">Login instead</a>
 		<button type="submit" [disabled]="form.invalid">Register</button>
